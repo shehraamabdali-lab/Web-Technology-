@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Security Lab 12</title>
+    <!-- DOMPurify for sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { margin-top: 40px; }
+        input, button { padding: 8px; margin-top: 10px; }
+        .box { border: 1px solid #aaa; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <!-- ====================================================== -->
+    <!--                 1. VULNERABLE XSS EXAMPLE             -->
+    <!-- ====================================================== -->
+    <h2>1. Vulnerable Comment Box (XSS Demo)</h2>
+
+    <input id="vulInput" placeholder="Write a comment">
+    <button onclick="postVulnerable()">Post</button>
+    <div id="vulComments" class="box"></div>
+    <script>
+        function postVulnerable() {
+            const comment = document.getElementById("vulInput").value;
+
+            // UNSAFE: Direct HTML injection
+            document.getElementById("vulComments").innerHTML += <p>${comment}</p>;
+        }
+    </script>
+    <!-- ====================================================== -->
+    <!--               2. SECURED VERSION (DOMPurify)           -->
+    <!-- ====================================================== -->
+    <h2>2. Secured Comment Box (XSS Prevented)</h2>
+    <input id="safeInput" placeholder="Write a comment">
+    <button onclick="postSafe()">Post</button>
+    <div id="safeComments" class="box"></div>
+    <script>
+        function postSafe() {
+            const comment = document.getElementById("safeInput").value;
+
+            // SAFE: DOMPurify sanitizes input
+            const clean = DOMPurify.sanitize(comment);
+
+            document.getElementById("safeComments").innerHTML += <p>${clean}</p>;
+        }
+    </script>
+    <!-- ====================================================== -->
+    <!--               3. CSRF TOKEN MOCKUP DEMO                -->
+    <!-- ====================================================== -->
+    <h2>3. CSRF Token Example (Mock Demo)</h2>
+    <form onsubmit="submitCSRF(event)">
+        <input name="username" placeholder="Username">
+
+        <!-- Fake CSRF token -->
+        <input type="hidden" id="csrfToken" value="secureToken123">
+
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function submitCSRF(e) {
+            e.preventDefault();
+            const username = document.querySelector("[name='username']").value;
+            const token = document.getElementById("csrfToken").value;
+            if (token === "secureToken123") {
+                alert("Form accepted — CSRF token valid.");
+            } else {
+                alert("Form rejected — Invalid CSRF token!");
+            }
+        }
+    </script>
+</body>
+</html>

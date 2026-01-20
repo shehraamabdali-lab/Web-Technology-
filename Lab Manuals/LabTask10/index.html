@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lab10 — Products</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Products</h1>
+
+    <div class="controls">
+      <input id="search" placeholder="Search products..." />
+      <select id="category">
+        <option value="">All categories</option>
+        <option value="audio">audio</option>
+        <option value="peripherals">peripherals</option>
+        <option value="accessories">accessories</option>
+        <option value="video">video</option>
+      </select>
+      <select id="sort">
+        <option value="">Sort by</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="rating-desc">Rating ↓</option>
+        <option value="title-asc">Title A→Z</option>
+      </select>
+      <button id="reset">Reset</button>
+    </div>
+
+    <section id="productList" class="grid"></section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

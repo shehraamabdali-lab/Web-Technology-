@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <style>
+    body {
+      background: #f3f4f8;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .container {
+      width: 600px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    #todo-form {
+      display: flex;
+      gap: 10px;
+    }
+    #todo-input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #cdd5ff;
+      outline: none;
+      font-size: 16px;
+    }
+    #add-btn {
+      background: #010718;
+      border: none;
+      padding: 12px 20px;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    li {
+      background: #fafbff;
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 10px;
+    }
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+    }
+    .actions button {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #remove-completed {
+      background: #d7ddff;
+      width: 48%;
+    }
+    #clear-all {
+      background: #cd1a1a;
+      width: 48%;
+      color: white;
+    }
+    .btn-group button {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+    }
+    #recent-list li {
+      background: #fff4f4;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <h1> To-Do List </h1>
+
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="Add a new task" />
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+
+    <ul id="todo-list"></ul>
+
+    <div style="display:flex; gap:10px;">
+      <button id="remove-completed">Clear completed</button>
+      <button id="clear-all">Clear all</button>
+    </div>
+
+    <h2 style="margin-top:25px;">Recently Added</h2>
+    <ul id="recent-list"></ul>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("todo-form");
+    const input = document.getElementById("todo-input");
+    const todoList = document.getElementById("todo-list");
+    const recentList = document.getElementById("recent-list");
+    const removeCompletedBtn = document.getElementById("remove-completed");
+    const clearAllBtn = document.getElementById("clear-all");
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    let recent = JSON.parse(localStorage.getItem("recent")) || [];
+
+    function saveData() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      localStorage.setItem("recent", JSON.stringify(recent));
+    }
+
+    function renderTasks() {
+      todoList.innerHTML = "";
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+          <div class='task-left'>
+            <input type='checkbox' ${task.completed ? "checked" : ""} />
+            <span>${task.text}</span>
+          </div>
+          <div class='btn-group'>
+            <button class='edit'>Edit</button>
+            <button class='delete'>Delete</button>
+          </div>
+        `;
+
+        li.querySelector("input").onchange = () => {
+          task.completed = !task.completed;
+          saveData();
+          renderTasks();
+        };
+
+        li.querySelector(".delete").onclick = () => {
+          tasks.splice(index, 1);
+          saveData();
+          renderTasks();
+        };
+
+        li.querySelector(".edit").onclick = () => {
+          const newText = prompt("Edit task", task.text);
+          if (newText) task.text = newText;
+          saveData();
+          renderTasks();
+        };
+
+        todoList.appendChild(li);
+      });
+    }
+
+    function renderRecent() {
+      recentList.innerHTML = "";
+      recent.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item} <button class='delete-recent' style='margin-left:15px;'>Remove</button>`;
+
+        li.querySelector('.delete-recent').onclick = () => {
+          recent.splice(index, 1);
+          saveData();
+          renderRecent();
+        };
+
+        recentList.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      tasks.push({ text, completed: false });
+      recent.push(text);
+
+      input.value = "";
+      saveData();
+      renderTasks();
+      renderRecent();
+    });
+
+    removeCompletedBtn.onclick = () => {
+      tasks = tasks.filter(t => !t.completed);
+      saveData();
+      renderTasks();
+    };
+
+    clearAllBtn.onclick = () => {
+      tasks = [];
+      recent = [];
+      saveData();
+      renderTasks();
+      renderRecent();
+    };
+
+    renderTasks();
+    renderRecent();
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================= BASIC SEO ================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shehraam Khan | Web Developer Portfolio</title>
+  <meta name="description" content="Accessible and SEO-optimized portfolio of Shehraam Khan showcasing web development projects, skills, and contact information." />
+
+  <!-- ================= STRUCTURED DATA (JSON-LD) ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shehraam Khan",
+    "jobTitle": "Web Developer",
+    "url": "https://your-portfolio-url.com",
+    "sameAs": [
+      "https://github.com/yourprofile",
+      "https://linkedin.com/in/yourprofile"
+    ]
+  }
+  </script>
+
+  <!-- ================= BASIC STYLES ================= -->
+  <style>
+    :root {
+      --primary: #0a58ca;
+      --text: #222;
+      --bg: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header, nav, main, section, footer {
+      background: #0a58ca;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0a58ca, #084298);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #084298;
+    }
+
+    nav a:focus,
+    nav a.active,
+    button:focus {
+      outline: none;
+      background-color: #052c65;
+      color: #ffffff;
+    }
+
+    img {
+      max-width: 150px;
+      border-radius: 50%;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    section {
+      border-bottom: 1px solid #ddd;
+    }
+
+    footer {
+      background: #f5f5f5;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <h1>Shehraam Khan</h1>
+    <p>Web Developer | SEO & Accessibility Focused</p>
+  </header>
+
+  <!-- ================= NAVIGATION ================= -->
+  <nav role="navigation" aria-label="Main Navigation" style="background:#273d5f; position:sticky; top:0; z-index:1000;">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <h2>About Me</h2>
+      <img src="I.jpg" alt="Profile photo of Shehraam Khan" />
+      <p>
+        I am a web developer focused on building fast, accessible, and SEO-friendly
+        websites using modern best practices.
+      </p>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <article>
+        <h3>Portfolio Website</h3>
+        <p>
+          A fully accessible and SEO-optimized personal portfolio built using
+          semantic HTML and Lighthouse guidelines.
+        </p>
+      </article>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <form>
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" required />
+        <br /><br />
+        <button type="submit" aria-label="Send contact message">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>&copy; 2025 Shehraam Khan. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add active class to navbar links on click
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

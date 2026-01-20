@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <body>
+    <script>
+//functions in JavaScript
+function great() {
+    document.write("Hello, JavaScript!");
+
+}
+
+//another function with parameters
+function great(a, b) {
+    let sum = a + b;
+    document.write("The sum of " + a + " and " + b + " is = " + sum);
+}
+great(10, 20);
+
+function multiply(x, y) {
+    return x * y;
+}
+let result = multiply(10, 15);
+document.write("<br>The multiplication result is: " + result);
+
+//function expression
+//another way to define a function
+const Shehraam = function() {
+    document.write("<br>Hello from Shehraam function expression!");
+};
+Shehraam();
+//arrow function
+const multiplyArrow = (x, y) => {
+    console.log(multiply(10 * 5));
+    document.write("<br>The multiplication using arrow function is: " + (x * y));
+};
+multiplyArrow(5, 6);
+</script>
+</body>
+</html>

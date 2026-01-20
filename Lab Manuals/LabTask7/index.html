@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 7: Responsive Design with Flexbox & Bootstrap</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        header, footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        /* Task 1: Flexbox Layout */
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            flex: 3;
+            padding: 20px;
+            background-color: #fff;
+        }
+        
+        .sidebar {
+            flex: 1;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        
+        /* Task 2: Media Queries */
+        /* Default: Desktop/Tablet Flexbox Layout (from Task 1) */
+        
+        /* MOBILE STYLES: Screens smaller than 768px */
+        @media (max-width: 768px) {
+            /* 1. Change the Flex direction to stack items */
+            .main-container {
+                flex-direction: column;
+            }
+            
+            /* 2. Remove the flex ratio so content/sidebar take full width */
+            .content,
+            .sidebar {
+                flex: none;
+                width: 100%;
+            }
+            
+            /* Optional: Move the sidebar below the main content on mobile */
+            .sidebar {
+                order: 1; /* Pushes the sidebar down */
+            }
+            
+            .content {
+                order: 2; /* Keeps the main content up */
+            }
+        }
+        
+        /* Additional styling for demonstration */
+        .demo-box {
+            background-color: #e9ecef;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .demo-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .device-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Device indicator for testing -->
+    <div class="device-indicator" id="deviceIndicator">Desktop</div>
+    
+    <!-- Header -->
+    <header>
+        <h1>Lab 7: Responsive Design</h1>
+        <p>Flexbox, Media Queries & Bootstrap</p>
+    </header>
+    
+    <!-- Task 1 & 2: Flexbox Layout with Media Queries -->
+    <div class="main-container">
+        <main class="content">
+            <h2>Main Content Area</h2>
+            <p>This is the main content section that takes up 3/4 of the space on desktop.</p>
+            
+            <div class="demo-box">
+                <div class="demo-title">Flexbox Layout</div>
+                <p>This layout uses Flexbox to arrange the main content and sidebar side by side on desktop.</p>
+                <p>On mobile devices (screens smaller than 768px), the layout switches to a stacked column layout using media queries.</p>
+            </div>
+            
+            <div class="demo-box">
+                <div class="demo-title">Media Queries</div>
+                <p>Media queries allow us to apply different CSS rules based on the device characteristics, such as screen width.</p>
+                <p>In this example, we're using <code>@media (max-width: 768px)</code> to target mobile devices.</p>
+            </div>
+            
+            <!-- Task 3: Bootstrap Card Grid -->
+            <section class="container my-5">
+                <h2 class="text-center mb-4">Portfolio Projects</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Project Alpha</h5>
+                                <p class="card-text">A brief description of project alpha and its technologies.</p>
+                                <a href="#" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Project Beta</h5>
+                                <p class="card-text">A brief description of project beta and its technologies.</p>
+                                <a href="#" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Project Gamma</h5>
+                                <p class="card-text">A brief description of project gamma and its technologies.</p>
+                                <a href="#" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <aside class="sidebar">
+            <h3>Sidebar</h3>
+            <p>This is the sidebar that takes up 1/4 of the space on desktop.</p>
+            
+            <div class="demo-box">
+                <div class="demo-title">Bootstrap Grid</div>
+                <p>The portfolio cards above use Bootstrap's grid system:</p>
+                <ul>
+                    <li><code>.row-cols-1</code> - 1 card per row on mobile</li>
+                    <li><code>.row-cols-md-3</code> - 3 cards per row on medium screens and up</li>
+                    <li><code>.g-4</code> - spacing between cards</li>
+                </ul>
+            </div>
+            
+            <div class="demo-box">
+                <div class="demo-title">Responsive Breakpoints</div>
+                <p>Bootstrap uses predefined breakpoints:</p>
+                <ul>
+                    <li>xs: &lt;576px</li>
+                    <li>sm: ≥576px</li>
+                    <li>md: ≥768px</li>
+                    <li>lg: ≥992px</li>
+                    <li>xl: ≥1200px</li>
+                    <li>xxl: ≥1400px</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Lab 7 - Responsive Web Design &copy; 2023</p>
+    </footer>
+    
+    <script>
+        // Update device indicator based on screen width
+        function updateDeviceIndicator() {
+            const indicator = document.getElementById('deviceIndicator');
+            const width = window.innerWidth;
+            
+            if (width < 768) {
+                indicator.textContent = 'Mobile';
+            } else if (width < 992) {
+                indicator.textContent = 'Tablet';
+            } else {
+                indicator.textContent = 'Desktop';
+            }
+        }
+        
+        // Update on load and resize
+        window.addEventListener('load', updateDeviceIndicator);
+        window.addEventListener('resize', updateDeviceIndicator);
+    </script>
+</body>
+</html>
